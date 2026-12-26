@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amul Productions — The Taste of Happiness</title>
+  <meta name="description" content="An interactive animated product portfolio inspired by Amul dairy products — ice creams, fresh milk, butter, cheese, paneer, ghee, curd, cream, chocolates, and buttermilk." />
+  <meta name="theme-color" content="#C8102E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C8102E'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='800' font-size='38' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/images/real/milk-gold.jpg" />
+  <link rel="preload" as="image" href="assets/images/real/milk-slim.jpg" />
+  <link rel="preload" as="image" href="assets/images/real/milk-lactosefree.jpg" />
+  <link rel="preload" as="image" href="assets/images/real/amul-butter.jpg" />
+  <link rel="preload" as="image" href="assets/images/real/amul-paneer.jpg" />
+  <link rel="preload" as="image" href="assets/images/real/amul-cheese.jpg" />
+  <link rel="preload" as="image" href="assets/images/real/amul-curd.jpg" />
+  <link rel="preload" as="image" href="assets/images/real/amul-buttermilk.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-butter-alt.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-cheese.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-paneer.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-ghee-alt.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-curd.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-cream.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-milkpowder.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-chocolates.jpg" />
+  <link rel="preload" as="image" href="assets/images/prod-buttermilk.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =================================================================
+       NAVIGATION
+       ================================================================= -->
+  <header>
+    <nav class="navbar navbar-expand-lg site-navbar" id="site-navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="brand-mark" href="#home" aria-label="Amul Productions Home">
+          <img src="assets/images/real/amul-logo.svg" alt="Amul" class="brand-logo-img" />
+          <span class="brand-prod-tag">PRODUCTIONS</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ice-cream">Ice Creams</a></li>
+            <li class="nav-item"><a class="nav-link" href="#milk">Milk</a></li>
+            <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">Story</a></li>
+            <li class="nav-item"><a class="nav-link" href="#mood">Mood</a></li>
+          </ul>
+          <a href="#contact" class="btn-amul-primary btn-nav-cta">
+            <span>Say Hello</span>
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         HERO SECTION — Cinematic Introduction
+         ================================================================= -->
+    <section class="hero-section" id="home">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-inner">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <h1 class="hero-title" id="hero-title">
+              THE TASTE OF <span class="accent-word">HAPPINESS</span>
+            </h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+              Discover the world of Amul – where every moment becomes delicious.
+            </p>
+            <div class="hero-actions" id="hero-actions">
+              <a href="#products" class="btn-amul-primary" id="hero-explore-btn">
+                <span>Explore Our Products</span>
+                <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+              </a>
+              <a href="#about" class="btn-amul-outline" id="hero-discover-btn">
+                <span>Discover Amul</span>
+                <i data-lucide="arrow-down-right" style="width:18px;height:18px;"></i>
+              </a>
+            </div>
+            <div class="hero-note" id="hero-note">
+              <div class="hero-note-avatars" aria-hidden="true">
+                <img src="assets/images/real/amul-butter.jpg" alt="" />
+                <img src="assets/images/real/milk-taaza.jpg" alt="" />
+                <img src="assets/images/real/ice-mango.jpg" alt="" />
+              </div>
+              <span>Real Amul icons — scroll to scoop, pour &amp; explore.</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="hero-stage" id="hero-stage">
+              <!-- Stylized Creamy Splash SVG Ribbons -->
+              <svg class="hero-splash-svg" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+                <path d="M90 280C38 225 58 135 126 112C155 102 182 115 198 86C222 42 292 40 326 84C352 118 408 106 434 156C468 220 442 308 386 352C340 388 320 434 252 440C168 446 136 328 90 280Z"
+                      fill="url(#milkSplashGrad)" opacity="0.78" />
+                <circle cx="96" cy="116" r="14" fill="#FFFFFF" opacity="0.92" />
+                <circle cx="426" cy="112" r="18" fill="#FFFFFF" opacity="0.9" />
+                <circle cx="448" cy="296" r="11" fill="#FDE0E6" opacity="0.95" />
+                <circle cx="62" cy="332" r="16" fill="#FFFFFF" opacity="0.88" />
+                <defs>
+                  <linearGradient id="milkSplashGrad" x1="80" y1="60" x2="430" y2="420" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFFFFF" />
+                    <stop offset="0.65" stop-color="#FFF5EC" />
+                    <stop offset="1" stop-color="#FBDDE4" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <div class="hero-pedestal-ring" aria-hidden="true"></div>
+
+              <!-- Center Giant Real Amul Ice Cream -->
+              <div class="hero-main-product hero-main-pack" id="hero-icecream">
+                <img src="assets/images/real/ice-tricone.jpg" alt="Amul TriCone Choco Crunch Ice Cream" fetchpriority="high" />
+              </div>
+
+              <!-- Orbiting Floating Real Amul Products -->
+              <a href="#products" class="hero-orb hero-orb-1" aria-label="Jump to Amul Butter">
+                <img src="assets/images/real/amul-butter.jpg" alt="Amul Pasteurised Butter" />
+                <span class="hero-orb-label">Butter</span>
+              </a>
+              <a href="#ice-cream" class="hero-orb hero-orb-2" data-jump-flavor="chocolate" aria-label="Jump to Amul Chocolate Magic">
+                <img src="assets/images/real/ice-chocolate.jpg" alt="Amul Chocolate Magic Sundae tub" />
+                <span class="hero-orb-label">Cocoa</span>
+              </a>
+              <a href="#milk" class="hero-orb hero-orb-3" aria-label="Jump to Amul Taaza Milk">
+                <img src="assets/images/real/milk-taaza.jpg" alt="Amul Taaza Toned Milk pack" />
+                <span class="hero-orb-label">Taaza</span>
+              </a>
+              <a href="#ice-cream" class="hero-orb hero-orb-4" data-jump-flavor="mango" aria-label="Jump to Amul King Alphonso">
+                <img src="assets/images/real/ice-mango.jpg" alt="Amul King Alphonso tub" />
+                <span class="hero-orb-label">Mango</span>
+              </a>
+
+              <span class="hero-ribbon-tag">Official Packaging Showcase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#ice-cream" class="scroll-cue d-none d-md-inline-flex" aria-label="Scroll to ice cream showcase">
+        <span class="scroll-cue-mouse"></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- Soft Curved Wave -->
+    <div class="wave-divider" style="background:#FFFBF5;" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path d="M0,40 C260,82 540,0 820,38 C1100,76 1300,14 1440,32 L1440,72 L0,72 Z" fill="#FDECEF" />
+      </svg>
+    </div>
+
+    <!-- =================================================================
+         INTERACTIVE ICE CREAM EXPERIENCE — MAIN HIGHLIGHT
+         ================================================================= -->
+    <section class="section-pad icecream-section" id="ice-cream" aria-labelledby="icecream-heading">
+      <div class="container">
+        <div class="text-center mb-4 reveal-up">
+          <span class="section-kicker" id="flavor-kicker">Interactive Ice Cream Bar</span>
+          <h2 class="section-title" id="icecream-heading">ONE SCOOP. ENDLESS HAPPINESS.</h2>
+          <p class="section-subtitle mx-auto">
+            Pick a flavor to swirl a fresh scoop onto the pedestal, then tap <strong>Take a Scoop</strong> to watch the spoon dive in with a creamy splash.
+          </p>
+        </div>
+
+        <!-- 5 Circular Flavor Selector Buttons -->
+        <div class="flavor-selector-bar reveal-up" id="flavor-selector-bar" role="tablist" aria-label="Select ice cream flavor">
+          <!-- Populated dynamically from js/products.js -->
+        </div>
+
+        <!-- Main Showcase Stage -->
+        <div class="icecream-stage-card reveal-up" id="icecream-stage-card">
+          <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6">
+              <div class="scoop-visual-wrap" id="scoop-visual-wrap">
+                <div class="scoop-halo" id="scoop-halo" aria-hidden="true"></div>
+
+                <div class="scoop-frame scoop-frame-pack" id="scoop-frame">
+                  <img id="active-flavor-img" src="assets/images/real/ice-strawberry.jpg" alt="Amul Strawberry Magic Sundae tub" />
+                </div>
+
+                <!-- Animated Metal Ice Cream Scoop / Spoon -->
+                <svg class="scoop-spoon" id="scoop-spoon" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                  <!-- Handle -->
+                  <path d="M108 72 L158 22 C164 16 173 25 167 31 L117 81 Z"
+                        fill="url(#spoonHandle)" stroke="#8B96A5" stroke-width="1.5" />
+                  <!-- Neck -->
+                  <path d="M98 82 L114 66 L122 74 L106 90 Z" fill="url(#spoonMetal)" />
+                  <!-- Scoop Bowl -->
+                  <ellipse cx="76" cy="106" rx="34" ry="26" transform="rotate(-40 76 106)"
+                           fill="url(#spoonBowl)" stroke="#9AA5B4" stroke-width="2" />
+                  <ellipse cx="73" cy="103" rx="26" ry="18" transform="rotate(-40 73 103)"
+                           fill="url(#spoonInner)" />
+                  <!-- Carried Ice Cream Scoop Ball (hidden until scoop action) -->
+                  <g id="spoon-scoop-ball" opacity="0" style="transform-origin:74px 98px;">
+                    <circle cx="72" cy="96" r="24" fill="#F9B8C6" id="spoon-ball-main" />
+                    <path d="M51 98 C56 84 82 80 94 94 C90 107 60 112 51 98Z"
+                          fill="#E0879B" opacity="0.55" id="spoon-ball-shade" />
+                    <circle cx="64" cy="88" r="5" fill="#FFFFFF" opacity="0.48" />
+                  </g>
+                  <defs>
+                    <linearGradient id="spoonHandle" x1="108" y1="80" x2="168" y2="20" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#C9D2DC" />
+                      <stop offset="0.5" stop-color="#FFFFFF" />
+                      <stop offset="1" stop-color="#96A1AF" />
+                    </linearGradient>
+                    <linearGradient id="spoonMetal" x1="98" y1="66" x2="122" y2="90" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#B0BAC6" />
+                      <stop offset="1" stop-color="#EBF0F5" />
+                    </linearGradient>
+                    <linearGradient id="spoonBowl" x1="48" y1="82" x2="104" y2="132" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFFFFF" />
+                      <stop offset="0.55" stop-color="#D4DCE5" />
+                      <stop offset="1" stop-color="#9BA6B4" />
+                    </linearGradient>
+                    <linearGradient id="spoonInner" x1="56" y1="86" x2="96" y2="120" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#BAC3CE" />
+                      <stop offset="1" stop-color="#F2F5F8" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <!-- Splash Particle Burst Layer -->
+                <div class="splash-layer" id="splash-layer" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div id="flavor-info-panel">
+                <div class="flavor-meta-index" id="flavor-meta-index">FLAVOR 03 / 05</div>
+                <h3 class="flavor-title" id="flavor-title">Fresh Strawberry Cream</h3>
+                <p class="flavor-tagline" id="flavor-tagline">Blushing berry sweetness &amp; cream</p>
+                <p class="flavor-desc" id="flavor-desc">
+                  Bright, juicy strawberry character swirled into chilled dairy cream for a playful, refreshing scoop bursting with rosy charm.
+                </p>
+                <div class="flavor-notes" id="flavor-notes">
+                  <span class="flavor-note-chip">Berry Swirl</span>
+                  <span class="flavor-note-chip">Light &amp; Playful</span>
+                  <span class="flavor-note-chip">Crowd Pleaser</span>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <button type="button" class="btn-amul-primary btn-take-scoop" id="take-scoop-btn">
+                    <i data-lucide="ice-cream-bowl" style="width:19px;height:19px;"></i>
+                    <span>TAKE A SCOOP</span>
+                  </button>
+                  <button type="button" class="btn-amul-outline" id="next-flavor-btn">
+                    <span>Next Flavor</span>
+                    <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
+                  </button>
+                </div>
+
+                <div class="scoop-feedback-row" aria-live="polite">
+                  <span class="scoop-message" id="scoop-message">A little scoop of happiness!</span>
+                  <span class="scoop-counter-badge d-none" id="scoop-counter-badge">Scoops enjoyed: 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Touch-Friendly Swiper Flavor Quick Deck -->
+        <div class="flavor-swiper-wrap reveal-up">
+          <div class="swiper flavor-swiper" id="flavor-swiper">
+            <div class="swiper-wrapper" id="flavor-swiper-wrapper">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Curved Wave into Milk -->
+    <div class="wave-divider" id="ice-to-milk-wave" style="background:#FDECEF; transition: background-color 0.75s ease;" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path id="ice-to-milk-path" d="M0,26 C320,80 620,4 980,44 C1210,70 1340,20 1440,34 L1440,72 L0,72 Z" fill="#F1F7FF" />
+      </svg>
+    </div>
+
+    <!-- =================================================================
+         AMUL MILK EXPERIENCE — Carton Switcher & Interactive Pour
+         ================================================================= -->
+    <section class="section-pad milk-section" id="milk" aria-labelledby="milk-heading">
+      <div class="milk-floating-droplet milk-droplet-1" aria-hidden="true"></div>
+      <div class="milk-floating-droplet milk-droplet-2" aria-hidden="true"></div>
+      <div class="milk-floating-droplet milk-droplet-3" aria-hidden="true"></div>
+      <div class="milk-floating-droplet milk-droplet-4" aria-hidden="true"></div>
+
+      <div class="container position-relative" style="z-index:2;">
+        <div class="text-center mb-5 reveal-up">
+          <span class="section-kicker" style="color:var(--amul-blue);">Fresh Milk Showcase</span>
+          <h2 class="section-title" id="milk-heading">PURE MILK. PURE HAPPINESS.</h2>
+          <p class="section-subtitle mx-auto">
+            Select a variety to inspect its signature pack, then press <strong>Pour Milk</strong> to watch the carton tilt and fill the transparent glass.
+          </p>
+        </div>
+
+        <div class="row align-items-center g-4 g-lg-5">
+          <!-- Interactive Pour Stage -->
+          <div class="col-lg-6 reveal-up">
+            <div class="milk-stage" id="milk-stage">
+              <span class="milk-status-pill" id="milk-status-pill">Ready to pour</span>
+
+              <!-- Real Amul Milk Tetra Pak -->
+              <div class="milk-carton-wrap milk-pack-wrap" id="milk-carton-wrap" aria-label="Selected Amul milk pack">
+                <img id="milk-pack-img"
+                     src="assets/images/real/milk-taaza.jpg"
+                     alt="Amul Taaza Homogenised Toned Milk Tetra Pak"
+                     class="milk-pack-img" />
+              </div>
+
+              <!-- Animated Pouring Stream SVG -->
+              <svg class="pour-stream-svg" viewBox="0 0 90 290" fill="none" aria-hidden="true">
+                <path id="pour-stream-path"
+                      d="M12 10 Q42 18 46 80 L48 260"
+                      stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"
+                      style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.9));" />
+                <path id="pour-stream-core"
+                      d="M12 10 Q42 18 46 80 L48 260"
+                      stroke="#EAF3FF" stroke-width="4" stroke-linecap="round"
+                      opacity="0" />
+              </svg>
+
+              <!-- Transparent Tall Glass -->
+              <div class="milk-glass-wrap" aria-label="Transparent milk glass">
+                <div class="milk-splash-dots" id="milk-splash-dots" aria-hidden="true"></div>
+                <svg class="milk-glass-svg" viewBox="0 0 150 220" fill="none">
+                  <defs>
+                    <clipPath id="glassClip">
+                      <path d="M22 20 L128 20 L114 202 C113 210 107 214 99 214 L51 214 C43 214 37 210 36 202 Z" />
+                    </clipPath>
+                    <linearGradient id="glassTint" x1="0" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="rgba(255,255,255,0.75)" />
+                      <stop offset="0.18" stop-color="rgba(215,234,255,0.22)" />
+                      <stop offset="0.72" stop-color="rgba(255,255,255,0.08)" />
+                      <stop offset="0.92" stop-color="rgba(255,255,255,0.58)" />
+                      <stop offset="1" stop-color="rgba(180,210,245,0.45)" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Glass Back Wall -->
+                  <path d="M20 18 L130 18 L115 203 C114 211 108 216 99 216 L51 216 C42 216 36 211 35 203 Z"
+                        fill="rgba(255,255,255,0.42)" stroke="rgba(19,58,110,0.22)" stroke-width="2" />
+
+                  <!-- Milk Liquid (clipped inside glass) -->
+                  <g clip-path="url(#glassClip)">
+                    <g id="milk-liquid-group" transform="translate(0, 198)">
+                      <path class="milk-liquid-wave" id="milk-wave-back"
+                            d="M-30 8 Q10 -4 50 8 T130 8 T210 8 L210 230 L-30 230 Z"
+                            fill="#F1F6FC" />
+                      <path class="milk-liquid-wave" id="milk-wave-front"
+                            d="M-30 12 Q20 22 70 10 T170 12 T230 12 L230 230 L-30 230 Z"
+                            fill="#FFFFFF" />
+                      <!-- Subtle Foam Bubbles -->
+                      <circle cx="48" cy="18" r="3" fill="rgba(22,68,136,0.12)" />
+                      <circle cx="90" cy="24" r="4" fill="rgba(22,68,136,0.1)" />
+                      <circle cx="68" cy="30" r="2.2" fill="rgba(22,68,136,0.14)" />
+                    </g>
+                  </g>
+
+                  <!-- Glass Reflection Highlights -->
+                  <path d="M32 32 L43 196" stroke="rgba(255,255,255,0.88)" stroke-width="6" stroke-linecap="round" opacity="0.7" />
+                  <path d="M118 32 L107 196" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+
+                  <!-- Glass Rim & Outline Overlay -->
+                  <path d="M20 18 L130 18 L115 203 C114 211 108 216 99 216 L51 216 C42 216 36 211 35 203 Z"
+                        fill="url(#glassTint)" stroke="rgba(19,58,110,0.28)" stroke-width="2.2" />
+                  <ellipse cx="75" cy="18" rx="55" ry="7" fill="rgba(255,255,255,0.5)" stroke="rgba(19,58,110,0.26)" stroke-width="2" />
+                </svg>
+              </div>
+
+              <div class="milk-stage-floor" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Milk Variety Controls -->
+          <div class="col-lg-6 reveal-up">
+            <div class="milk-selector-grid" id="milk-selector-grid" role="tablist" aria-label="Select milk variety">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="p-4 rounded-4 bg-white bg-opacity-75 border border-white shadow-sm mb-4">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2 flex-wrap">
+                <h3 class="h2 fw-bold mb-0" style="color:var(--amul-navy);" id="milk-name">Amul Taaza</h3>
+                <span class="badge rounded-pill px-3 py-2" style="background:var(--amul-blue);" id="milk-type-badge">Toned Milk</span>
+              </div>
+              <p class="font-script fs-4 mb-2" style="color:var(--amul-blue);" id="milk-tagline">
+                Fresh everyday lightness for the whole family
+              </p>
+              <p class="text-secondary mb-3" id="milk-desc">
+                A beloved daily staple with a clean, balanced taste — ideal for morning tea, frothy coffee, breakfast bowls, and chilled glasses anytime.
+              </p>
+              <div class="d-flex flex-wrap gap-2" id="milk-highlights">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 align-items-center">
+              <button type="button" class="btn-amul-primary btn-pour-milk" id="pour-milk-btn">
+                <i data-lucide="droplets" style="width:19px;height:19px;"></i>
+                <span id="pour-btn-text">POUR MILK</span>
+              </button>
+              <button type="button" class="btn-amul-outline d-none" id="reset-glass-btn">
+                <i data-lucide="rotate-ccw" style="width:17px;height:17px;"></i>
+                <span>Empty Glass</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Curved Wave into Products -->
+    <div class="wave-divider" id="milk-to-products-wave" style="background:#F1F7FF; transition: background-color 0.7s ease;" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path d="M0,48 C300,2 680,82 1040,30 C1250,0 1370,38 1440,42 L1440,72 L0,72 Z" fill="#FFFBF5" />
+      </svg>
+    </div>
+
+    <!-- =================================================================
+         AMUL DAIRY PRODUCTS COLLECTION
+         ================================================================= -->
+    <section class="section-pad products-section" id="products" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="text-center mb-4 reveal-up">
+          <span class="section-kicker">Full Dairy Portfolio</span>
+          <h2 class="section-title" id="products-heading">MORE THAN MILK. A WORLD OF GOODNESS.</h2>
+          <p class="section-subtitle mx-auto">
+            Filter by category or click any product card to open a closer look with pairing ideas and packaging views.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-pills reveal-up" id="product-filters" role="group" aria-label="Filter dairy products">
+          <button type="button" class="filter-pill active" data-filter="all">All Products</button>
+          <button type="button" class="filter-pill" data-filter="staples">Everyday Staples</button>
+          <button type="button" class="filter-pill" data-filter="cooking">Cheese &amp; Cooking</button>
+          <button type="button" class="filter-pill" data-filter="chilled">Desserts &amp; Chilled</button>
+        </div>
+
+        <!-- Interactive 3D-Tilt Cards Grid -->
+        <div class="row g-4" id="product-grid">
+          <!-- Populated dynamically from js/products.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ABOUT AMUL PRODUCTIONS — Storytelling Section
+         ================================================================= -->
+    <section class="section-pad about-section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal-up">
+            <div class="about-visual-collage" id="about-collage">
+              <div class="about-main-img">
+                <img src="assets/images/real/amul-plant.jpg" alt="Amul dairy plant at Anand, Gujarat" />
+              </div>
+              <div class="about-inset-img" id="about-inset-img">
+                <img src="assets/images/milk-splash-red.jpg" alt="Fresh milk splash against a vibrant red background" />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal-up">
+            <span class="section-kicker">Our Creative Story</span>
+            <h2 class="section-title" id="about-heading">THE STORY BEHIND THE TASTE</h2>
+            <p class="section-subtitle mb-3">
+              Amul Productions is an interactive design showcase celebrating the everyday joy of dairy — from morning pours and golden toast to shared bowls of ice cream.
+            </p>
+
+            <div class="journey-timeline">
+              <div class="journey-step">
+                <h4>Freshness Begins at the Source</h4>
+                <p>Thoughtful dairy care starts in green pastures and calm morning routines built around everyday goodness.</p>
+              </div>
+              <div class="journey-step">
+                <h4>Quality-Focused Handling</h4>
+                <p>Clean, chilled handling helps preserve the creamy taste, smooth texture, and wholesome character people love.</p>
+              </div>
+              <div class="journey-step">
+                <h4>Crafted Into Everyday Favorites</h4>
+                <p>From toned milk and salted butter to soft paneer, aromatic ghee, curd, chocolates, and playful scoops.</p>
+              </div>
+              <div class="journey-step">
+                <h4>Shared Across Every Table</h4>
+                <p>Made to turn quiet breakfasts, quick snacks, and big family celebrations into delicious memories.</p>
+              </div>
+            </div>
+
+            <p class="small text-secondary mt-4 mb-0">
+              <em>Portfolio note:</em> This single-page experience is a creative concept inspired by Amul dairy products. It does not claim official affiliation, certifications, or partnerships.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         WHY CHOOSE AMUL — 4 Feature Cards
+         ================================================================= -->
+    <section class="section-pad why-section" id="why" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="text-center mb-5 reveal-up">
+          <span class="section-kicker">Everyday Promise</span>
+          <h2 class="section-title" id="why-heading">WHY CHOOSE AMUL</h2>
+          <p class="section-subtitle mx-auto">
+            Four simple reasons dairy lovers reach for familiar flavors day after day.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal-up">
+            <article class="why-card">
+              <div class="why-icon-box why-icon-red">
+                <i data-lucide="shield-check" style="width:28px;height:28px;"></i>
+              </div>
+              <h3>Quality &amp; Freshness</h3>
+              <p>Focused on clean, fresh dairy taste and consistent texture across every chilled and pantry essential.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal-up">
+            <article class="why-card">
+              <div class="why-icon-box why-icon-blue">
+                <i data-lucide="layers" style="width:28px;height:28px;"></i>
+              </div>
+              <h3>Wide Product Range</h3>
+              <p>From fresh milk and butter to cheese, paneer, ghee, curd, cream, chocolates, and ice cream.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal-up">
+            <article class="why-card">
+              <div class="why-icon-box why-icon-gold">
+                <i data-lucide="sun" style="width:28px;height:28px;"></i>
+              </div>
+              <h3>Everyday Goodness</h3>
+              <p>Versatile kitchen staples designed to slip naturally into breakfasts, lunches, chai breaks, and dinners.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal-up">
+            <article class="why-card">
+              <div class="why-icon-box why-icon-navy">
+                <i data-lucide="heart-handshake" style="width:28px;height:28px;"></i>
+              </div>
+              <h3>Taste for Every Generation</h3>
+              <p>Comforting classics and playful treats crafted to spark smiles from grandparents to kids.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CREATIVE INTERACTIVE SHOWCASE — "WHAT'S YOUR AMUL MOOD?"
+         ================================================================= -->
+    <section class="section-pad mood-section" id="mood" aria-labelledby="mood-heading">
+      <div class="container">
+        <div class="text-center mb-4 reveal-up">
+          <span class="section-kicker" id="mood-kicker">Interactive Mood Matcher</span>
+          <h2 class="section-title" id="mood-heading">WHAT'S YOUR AMUL MOOD?</h2>
+          <p class="section-subtitle mx-auto">
+            Tap a mood below and watch the entire palette and dairy pairing shift to match your craving.
+          </p>
+        </div>
+
+        <div class="mood-tabs reveal-up" id="mood-tabs" role="tablist" aria-label="Select your Amul mood">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="mood-quote-box reveal-up">
+          <p id="mood-quote">Life is sweeter when you share a scoop and break off a square of chocolate.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center" id="mood-items-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CONTACT / ENQUIRY SECTION
+         ================================================================= -->
+    <section class="section-pad contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="text-center mb-5 reveal-up">
+          <span class="section-kicker">Get In Touch</span>
+          <h2 class="section-title" id="contact-heading">LET'S CREATE SOMETHING DELICIOUS!</h2>
+          <p class="section-subtitle mx-auto">
+            Have feedback, a creative collaboration idea, or a question about this interactive showcase? Send a message below.
+          </p>
+        </div>
+
+        <div class="contact-panel reveal-up">
+          <div class="row g-0">
+            <div class="col-lg-5 contact-info-side">
+              <div>
+                <h3>Let's talk flavor, motion &amp; design.</h3>
+                <p class="text-white-50 mb-4">
+                  Drop a note using the validated enquiry form. It is ready to plug into Formspree, EmailJS, Web3Forms, or a Vercel serverless function whenever you deploy.
+                </p>
+
+                <div class="contact-detail-row">
+                  <span class="contact-detail-icon"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></span>
+                  <div>
+                    <strong class="d-block text-white">Interactive Showcase</strong>
+                    <span class="small text-white-50">HTML5, CSS3, Bootstrap 5, GSAP, Three.js &amp; Swiper.js</span>
+                  </div>
+                </div>
+                <div class="contact-detail-row">
+                  <span class="contact-detail-icon"><i data-lucide="globe" style="width:18px;height:18px;"></i></span>
+                  <div>
+                    <strong class="d-block text-white">Ready to Deploy</strong>
+                    <span class="small text-white-50">Clean relative assets for GitHub &amp; Vercel static hosting</span>
+                  </div>
+                </div>
+                <div class="contact-detail-row">
+                  <span class="contact-detail-icon"><i data-lucide="user-round" style="width:18px;height:18px;"></i></span>
+                  <div>
+                    <strong class="d-block text-white">Designed by Manushri Kale</strong>
+                    <a href="https://www.linkedin.com/in/manushri-kale-653404357/" target="_blank" rel="noopener noreferrer"
+                       class="small text-warning text-decoration-underline">Connect on LinkedIn</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-demo-note">
+                <strong>Frontend Demo Notice:</strong> Submitting this form validates inputs and displays a confirmation preview locally — no email is sent to a server. See <code>README.md</code> to connect a live email service.
+              </div>
+            </div>
+
+            <div class="col-lg-7 contact-form-side">
+              <form id="enquiry-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contact-name" class="form-label-amul">Your Name *</label>
+                    <input type="text" id="contact-name" name="name" class="form-control-amul" placeholder="e.g. Aarav Sharma" required minlength="2" />
+                    <div class="invalid-feedback-amul">Please enter your name (at least 2 characters).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contact-email" class="form-label-amul">Email Address *</label>
+                    <input type="email" id="contact-email" name="email" class="form-control-amul" placeholder="you@example.com" required />
+                    <div class="invalid-feedback-amul">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contact-phone" class="form-label-amul">Phone Number *</label>
+                    <input type="tel" id="contact-phone" name="phone" class="form-control-amul" placeholder="+91 98765 43210" required />
+                    <div class="invalid-feedback-amul">Please enter a valid phone number (7–15 digits).</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contact-message" class="form-label-amul">Message *</label>
+                    <textarea id="contact-message" name="message" rows="4" class="form-control-amul" placeholder="Tell us about your favorite Amul flavor or project idea..." required minlength="10"></textarea>
+                    <div class="invalid-feedback-amul">Please share a short message (at least 10 characters).</div>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn-amul-primary w-100 w-sm-auto" id="contact-submit-btn">
+                      <i data-lucide="send" style="width:18px;height:18px;"></i>
+                      <span>Send Enquiry</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="contact-success-card" id="contact-success" role="status" aria-live="polite">
+                <div class="contact-success-icon">
+                  <i data-lucide="check" style="width:34px;height:34px;"></i>
+                </div>
+                <h3 class="h3 fw-bold mb-2" style="color:var(--amul-navy);">Message Validated!</h3>
+                <p class="text-secondary mb-3" id="contact-success-text">
+                  Thank you for reaching out. This frontend preview captured your message locally — connect a service in <code>README.md</code> to receive real emails.
+                </p>
+                <button type="button" class="btn-amul-outline" id="send-another-btn">
+                  Send Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       FOOTER — Designed by Manushri Kale
+       ================================================================= -->
+  <div class="footer-top-accent" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5 footer-brand">
+          <div class="d-inline-flex align-items-center gap-2 bg-white rounded-pill px-3 py-2 mb-3">
+            <img src="assets/images/real/amul-logo.svg" alt="Amul" style="height:30px;width:auto;" />
+            <span style="font-size:0.62rem;font-weight:800;letter-spacing:0.2em;color:var(--amul-navy);">PRODUCTIONS</span>
+          </div>
+          <p>"Bringing happiness through every scoop and every drop."</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a href="https://amul.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Official Amul website">
+              <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+              <span>Official Amul Site</span>
+            </a>
+            <a href="https://www.linkedin.com/in/manushri-kale-653404357/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Manushri Kale on LinkedIn">
+              <i data-lucide="linkedin" style="width:15px;height:15px;"></i>
+              <span>Designer LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#ice-cream">Ice Creams</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h4 class="footer-heading">Collection</h4>
+          <ul class="footer-links">
+            <li><a href="#milk">Milk</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Amul Productions — Creative Interactive Portfolio Concept.</span>
+        <div class="designer-credit">
+          <span>Designed by <strong>Manushri Kale</strong></span>
+          <span aria-hidden="true">|</span>
+          <a href="https://www.linkedin.com/in/manushri-kale-653404357/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="designer-linkedin">
+            <i data-lucide="linkedin" style="width:15px;height:15px;"></i>
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
+  </button>
+
+  <!-- Product Detail Modal -->
+  <div class="modal fade amul-modal" id="productModal" tabindex="-1" aria-labelledby="modal-product-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content position-relative">
+        <button type="button" class="modal-close-btn" data-bs-dismiss="modal" aria-label="Close product details">
+          <i data-lucide="x" style="width:20px;height:20px;"></i>
+        </button>
+        <div class="row g-0">
+          <div class="col-md-6">
+            <div class="modal-img-panel pack-mode h-100" id="modal-img-panel">
+              <img id="modal-product-img" src="assets/images/real/amul-butter.jpg" alt="" />
+              <div class="modal-view-toggle" id="modal-view-toggle">
+                <button type="button" class="modal-view-btn active" data-view="pack">Pack View</button>
+                <button type="button" class="modal-view-btn" data-view="serving">Serving View</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 p-4 p-md-5 d-flex flex-column justify-content-center">
+            <span class="section-kicker mb-2" id="modal-product-cat">Category</span>
+            <h3 class="h2 fw-bold mb-1" style="color:var(--amul-navy);" id="modal-product-title">Product</h3>
+            <p class="font-script fs-4 mb-3" style="color:var(--amul-red);" id="modal-product-brand">Amul</p>
+            <p class="text-secondary mb-4" id="modal-product-desc"></p>
+            <div>
+              <span class="small fw-bold text-uppercase d-block mb-2" style="letter-spacing:0.1em;color:var(--amul-navy);">Delicious Pairings</span>
+              <div class="d-flex flex-wrap gap-2" id="modal-pairings"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <!-- App Data, 3D Backdrop & Interactive Logic -->
+  <script src="js/products.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
