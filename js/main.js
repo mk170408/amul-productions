@@ -452,11 +452,15 @@
           }
         });
 
+        const visualWrap = document.getElementById("scoop-visual-wrap");
+        const wrapW = visualWrap ? visualWrap.getBoundingClientRect().width : 380;
+        const k = wrapW / 380;
+
         tl
-          // Spoon swoops in toward the ice cream bowl
+          // Spoon swoops in toward the ice cream bowl (scaled accurately for mobile/desktop)
           .to(spoonEl, {
-            x: -112,
-            y: 52,
+            x: -108 * k,
+            y: 48 * k,
             rotation: -36,
             duration: 0.38,
             ease: "power3.inOut"
@@ -469,8 +473,8 @@
           )
           .to(spoonEl, {
             rotation: -14,
-            x: -124,
-            y: 44,
+            x: -120 * k,
+            y: 40 * k,
             duration: 0.22,
             ease: "power2.inOut"
           })
@@ -680,6 +684,34 @@
         return;
       }
 
+      const milkStage = document.getElementById("milk-stage");
+      const glassWrap = document.querySelector(".milk-glass-wrap");
+      const streamSvg = document.getElementById("pour-stream-svg");
+      const rippleEl = document.getElementById("pour-ripple");
+
+      // Compute exact live geometry relative to #milk-stage
+      gsap.set(cartonWrap, { x: 0, y: 0, rotation: 0 });
+      const stageRect = milkStage.getBoundingClientRect();
+      const glassRect = glassWrap.getBoundingClientRect();
+      const cartonRect = cartonWrap.getBoundingClientRect();
+
+      // Target glass opening center & interior pour bottom
+      const glassCenterX = glassRect.left - stageRect.left + glassRect.width * 0.5;
+      const glassRimY = glassRect.top - stageRect.top + glassRect.height * 0.085;
+      const glassBottomY = glassRect.top - stageRect.top + glassRect.height * 0.88;
+
+      // Sync SVG viewBox strictly to #milk-stage pixels
+      if (streamSvg) {
+        streamSvg.setAttribute("viewBox", `0 0 ${Math.round(stageRect.width)} ${Math.round(stageRect.height)}`);
+      }
+
+      // Compute how far to lift & slide carton so its tilted top-right spout sits right above-left of glass center
+      const liftY = -(glassRect.height * 0.38);
+      const desiredSpoutX = glassCenterX - Math.min(26, glassRect.width * 0.16);
+      const currentSpoutRestX = cartonRect.left - stageRect.left + cartonRect.width * 0.72;
+      const shiftX = desiredSpoutX - currentSpoutRestX - Math.min(18, cartonRect.width * 0.1);
+      const tiltDeg = 52;
+
       const tl = gsap.timeline({
         onComplete: () => {
           isPouring = false;
@@ -690,52 +722,88 @@
         }
       });
 
-      const streamLen = streamPath.getTotalLength ? streamPath.getTotalLength() : 280;
-      gsap.set(streamPath, {
-        strokeDasharray: streamLen,
-        strokeDashoffset: streamLen,
-        opacity: 1
-      });
-      gsap.set(streamCore, {
-        strokeDasharray: streamLen,
-        strokeDashoffset: streamLen,
-        opacity: 0.75
-      });
+      const streamWidth = Math.max(7, Math.min(11, glassRect.width * 0.08));
+      streamPath.setAttribute("stroke-width", String(streamWidth));
+      streamCore.setAttribute("stroke-width", String(Math.max(2.5, streamWidth * 0.32)));
 
       tl
-        // Lift & tilt carton toward glass
+        // Lift & tilt carton smoothly right beside the glass rim
         .to(cartonWrap, {
-          y: -62,
-          x: 16,
-          rotation: 42,
-          duration: 0.58,
+          y: liftY,
+          x: shiftX,
+          rotation: tiltDeg,
+          duration: 0.56,
           ease: "power2.inOut"
         })
-        // Stream shoots out of spout
-        .to(
-          [streamPath, streamCore],
-          {
-            strokeDashoffset: 0,
-            duration: 0.36,
-            ease: "power1.in"
-          },
-          "-=0.1"
-        )
-        // Splash pops & milk level smoothly rises
-        .add(() => triggerMilkDrops())
+        // Read exact spout position after tilt and aim curved stream directly into glass center!
+        .add(() => {
+          const sR = milkStage.getBoundingClientRect();
+          const cR = cartonWrap.getBoundingClientRect();
+          const gR = glassWrap.getBoundingClientRect();
+
+          // Tilted carton's spout sits right at its upper-right corner
+          const sx = cR.right - sR.left - cR.width * 0.26;
+          const sy = cR.top - sR.top + cR.height * 0.36;
+          const gx = gR.left - sR.left + gR.width * 0.5;
+          const gy = gR.top - sR.top + gR.height * 0.9;
+          const rimY = gR.top - sR.top + gR.height * 0.14;
+
+          const ctrlX = sx + (gx - sx) * 0.78;
+          const ctrlY = sy + Math.max(6, (rimY - sy) * 0.22);
+          const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${gx.toFixed(1)} ${gy.toFixed(1)}`;
+          streamPath.setAttribute("d", d);
+          streamCore.setAttribute("d", d);
+
+          const len = streamPath.getTotalLength ? streamPath.getTotalLength() : 260;
+          gsap.set([streamPath, streamCore], {
+            strokeDasharray: len,
+            strokeDashoffset: len,
+            opacity: 1
+          });
+          gsap.set(streamCore, { opacity: 0.72 });
+
+          if (rippleEl) {
+            rippleEl.setAttribute("cx", String(gx.toFixed(1)));
+            rippleEl.setAttribute("cy", String(gy.toFixed(1)));
+            rippleEl.setAttribute("rx", String(Math.max(10, gR.width * 0.14)));
+            rippleEl.setAttribute("ry", "3.5");
+            gsap.set(rippleEl, { opacity: 0 });
+          }
+        })
+        // Stream shoots out of spout into the glass
+        .to([streamPath, streamCore], {
+          strokeDashoffset: 0,
+          duration: 0.34,
+          ease: "power1.in"
+        })
+        // Ripple + splash pops & milk fills cleanly to the top
+        .add(() => {
+          triggerMilkDrops();
+          if (rippleEl) {
+            const gR = glassWrap.getBoundingClientRect();
+            const sR = milkStage.getBoundingClientRect();
+            const startY = gR.top - sR.top + gR.height * 0.88;
+            const endY = gR.top - sR.top + gR.height * 0.19;
+            gsap.fromTo(
+              rippleEl,
+              { attr: { cy: startY }, opacity: 0.9, scaleX: 0.7 },
+              { attr: { cy: endY }, opacity: 0.95, scaleX: 1.25, duration: 1.5, ease: "power1.inOut" }
+            );
+          }
+        })
         .to(liquidGroup, {
           attr: { transform: "translate(0, 26)" },
-          duration: 1.55,
+          duration: 1.5,
           ease: "power1.inOut"
         })
-        // Second gentle splash halfway up
-        .add(() => triggerMilkDrops(), "-=0.8")
-        // Cut stream cleanly
+        .add(() => triggerMilkDrops(), "-=0.75")
+        // Cut stream & ripple cleanly
         .to([streamPath, streamCore], {
           opacity: 0,
           duration: 0.22,
           ease: "power1.out"
         })
+        .to(rippleEl || {}, { opacity: 0, duration: 0.18 }, "<")
         // Return carton upright
         .to(
           cartonWrap,
@@ -743,7 +811,7 @@
             y: 0,
             x: 0,
             rotation: 0,
-            duration: 0.58,
+            duration: 0.56,
             ease: "back.out(1.2)"
           },
           "-=0.05"
@@ -1092,11 +1160,38 @@
         return;
       }
 
-      const firstName = nameInput.value.trim().split(/\s+/)[0];
-      successText.innerHTML = `Thanks, <strong>${firstName.replace(/</g, "&lt;")}</strong>! Your enquiry passed validation locally. Connect a live email service (see <code>README.md</code>) to receive messages in your inbox.`;
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const phoneVal = phoneInput.value.trim();
+      const msgVal = messageInput.value.trim();
+      const firstName = nameVal.split(/\s+/)[0];
+
+      const fullText = [
+        `Hi Manushri, I reached out via Amul Productions!`,
+        ``,
+        `Name: ${nameVal}`,
+        `Email: ${emailVal}`,
+        `Phone: ${phoneVal}`,
+        `Message: ${msgVal}`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/917775000239?text=${encodeURIComponent(fullText)}`;
+      const subject = `Amul Productions Enquiry from ${nameVal}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=kalemanushri1704@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullText)}`;
+      const mailtoUrl = `mailto:kalemanushri1704@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullText)}`;
+
+      const waLink = document.getElementById("success-wa-link");
+      const gmailLink = document.getElementById("success-gmail-link");
+      const mailtoLink = document.getElementById("success-mailto-link");
+      if (waLink) waLink.href = waUrl;
+      if (gmailLink) gmailLink.href = gmailUrl;
+      if (mailtoLink) mailtoLink.href = mailtoUrl;
+
+      successText.innerHTML = `Thanks, <strong>${firstName.replace(/</g, "&lt;")}</strong>! Tap <strong>Send on WhatsApp</strong> or <strong>Send via Gmail</strong> below to deliver your message straight to Manushri Kale with everything pre-filled.`;
 
       form.style.display = "none";
       successCard.style.display = "block";
+      refreshIcons();
       if (hasGSAP && !prefersReduced) {
         gsap.fromTo(
           successCard,

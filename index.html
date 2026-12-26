@@ -72,6 +72,18 @@
             <span>Say Hello</span>
             <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
           </a>
+          <div class="d-flex d-lg-none gap-2 mt-3">
+            <a href="https://wa.me/917775000239?text=Hi%20Manushri%2C%20I%20visited%20Amul%20Productions%20and%20would%20love%20to%20connect!"
+               target="_blank" rel="noopener noreferrer" class="btn-whatsapp-pill flex-fill justify-content-center py-2">
+              <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:kalemanushri1704@gmail.com?subject=Amul%20Productions%20Enquiry"
+               class="btn-gmail-pill flex-fill justify-content-center py-2">
+              <i data-lucide="mail" style="width:16px;height:16px;"></i>
+              <span>Gmail</span>
+            </a>
+          </div>
         </div>
       </div>
     </nav>
@@ -335,16 +347,17 @@
                      class="milk-pack-img" />
               </div>
 
-              <!-- Animated Pouring Stream SVG -->
-              <svg class="pour-stream-svg" viewBox="0 0 90 290" fill="none" aria-hidden="true">
+              <!-- Dynamic Full-Stage Pouring Stream SVG -->
+              <svg class="pour-stream-svg" id="pour-stream-svg" fill="none" aria-hidden="true">
                 <path id="pour-stream-path"
-                      d="M12 10 Q42 18 46 80 L48 260"
+                      d=""
                       stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"
-                      style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.9));" />
+                      style="filter: drop-shadow(0 0 6px rgba(255,255,255,0.95));" />
                 <path id="pour-stream-core"
-                      d="M12 10 Q42 18 46 80 L48 260"
-                      stroke="#EAF3FF" stroke-width="4" stroke-linecap="round"
+                      d=""
+                      stroke="#DCEBFA" stroke-width="3.5" stroke-linecap="round"
                       opacity="0" />
+                <ellipse id="pour-ripple" cx="0" cy="0" rx="14" ry="3.5" fill="#FFFFFF" opacity="0" />
               </svg>
 
               <!-- Transparent Tall Glass -->
@@ -629,17 +642,20 @@
                 </p>
 
                 <div class="contact-detail-row">
-                  <span class="contact-detail-icon"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></span>
+                  <span class="contact-detail-icon contact-icon-wa"><i data-lucide="message-circle" style="width:18px;height:18px;"></i></span>
                   <div>
-                    <strong class="d-block text-white">Interactive Showcase</strong>
-                    <span class="small text-white-50">HTML5, CSS3, Bootstrap 5, GSAP, Three.js &amp; Swiper.js</span>
+                    <strong class="d-block text-white">WhatsApp</strong>
+                    <a href="https://wa.me/917775000239?text=Hi%20Manushri%2C%20I%20visited%20Amul%20Productions%20and%20would%20love%20to%20connect!"
+                       target="_blank" rel="noopener noreferrer"
+                       class="small text-white text-decoration-underline">+91 7775000239 — Chat on WhatsApp</a>
                   </div>
                 </div>
                 <div class="contact-detail-row">
-                  <span class="contact-detail-icon"><i data-lucide="globe" style="width:18px;height:18px;"></i></span>
+                  <span class="contact-detail-icon contact-icon-gm"><i data-lucide="mail" style="width:18px;height:18px;"></i></span>
                   <div>
-                    <strong class="d-block text-white">Ready to Deploy</strong>
-                    <span class="small text-white-50">Clean relative assets for GitHub &amp; Vercel static hosting</span>
+                    <strong class="d-block text-white">Gmail</strong>
+                    <a href="mailto:kalemanushri1704@gmail.com?subject=Amul%20Productions%20Enquiry"
+                       class="small text-white text-decoration-underline text-break">kalemanushri1704@gmail.com</a>
                   </div>
                 </div>
                 <div class="contact-detail-row">
@@ -653,7 +669,7 @@
               </div>
 
               <div class="contact-demo-note">
-                <strong>Frontend Demo Notice:</strong> Submitting this form validates inputs and displays a confirmation preview locally — no email is sent to a server. See <code>README.md</code> to connect a live email service.
+                <strong>Instant Connect:</strong> Tap WhatsApp or Gmail above, or submit the form to open either app pre-filled with your message ready to send directly to Manushri Kale.
               </div>
             </div>
 
@@ -680,11 +696,22 @@
                     <textarea id="contact-message" name="message" rows="4" class="form-control-amul" placeholder="Tell us about your favorite Amul flavor or project idea..." required minlength="10"></textarea>
                     <div class="invalid-feedback-amul">Please share a short message (at least 10 characters).</div>
                   </div>
-                  <div class="col-12 pt-2">
-                    <button type="submit" class="btn-amul-primary w-100 w-sm-auto" id="contact-submit-btn">
+                  <div class="col-12 pt-2 d-flex flex-wrap gap-2 align-items-center">
+                    <button type="submit" class="btn-amul-primary flex-grow-1 flex-sm-grow-0" id="contact-submit-btn">
                       <i data-lucide="send" style="width:18px;height:18px;"></i>
                       <span>Send Enquiry</span>
                     </button>
+                    <a href="https://wa.me/917775000239?text=Hi%20Manushri%2C%20I%20visited%20Amul%20Productions%20and%20would%20love%20to%20connect!"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-whatsapp-pill flex-grow-1 flex-sm-grow-0">
+                      <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
+                      <span>WhatsApp</span>
+                    </a>
+                    <a href="mailto:kalemanushri1704@gmail.com?subject=Amul%20Productions%20Enquiry"
+                       class="btn-gmail-pill flex-grow-1 flex-sm-grow-0">
+                      <i data-lucide="mail" style="width:17px;height:17px;"></i>
+                      <span>Gmail</span>
+                    </a>
                   </div>
                 </div>
               </form>
@@ -693,12 +720,28 @@
                 <div class="contact-success-icon">
                   <i data-lucide="check" style="width:34px;height:34px;"></i>
                 </div>
-                <h3 class="h3 fw-bold mb-2" style="color:var(--amul-navy);">Message Validated!</h3>
-                <p class="text-secondary mb-3" id="contact-success-text">
-                  Thank you for reaching out. This frontend preview captured your message locally — connect a service in <code>README.md</code> to receive real emails.
+                <h3 class="h3 fw-bold mb-2" style="color:var(--amul-navy);">Ready to Send!</h3>
+                <p class="text-secondary mb-4" id="contact-success-text">
+                  Choose WhatsApp or Gmail below to send your enquiry straight to Manushri Kale with your details pre-filled.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                  <a href="https://wa.me/917775000239" target="_blank" rel="noopener noreferrer"
+                     id="success-wa-link" class="btn-whatsapp-pill">
+                    <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
+                    <span>Send on WhatsApp</span>
+                  </a>
+                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kalemanushri1704@gmail.com" target="_blank" rel="noopener noreferrer"
+                     id="success-gmail-link" class="btn-gmail-pill">
+                    <i data-lucide="mail" style="width:18px;height:18px;"></i>
+                    <span>Send via Gmail</span>
+                  </a>
+                </div>
+                <p class="small text-secondary mb-3">
+                  Prefer your default mail app?
+                  <a href="mailto:kalemanushri1704@gmail.com" id="success-mailto-link" class="text-decoration-underline fw-semibold" style="color:var(--amul-red);">Open Mail App</a>
                 </p>
                 <button type="button" class="btn-amul-outline" id="send-another-btn">
-                  Send Another Message
+                  Edit / Send Another Message
                 </button>
               </div>
             </div>
@@ -722,6 +765,16 @@
           </div>
           <p>"Bringing happiness through every scoop and every drop."</p>
           <div class="d-flex flex-wrap gap-2 mt-4">
+            <a href="https://wa.me/917775000239?text=Hi%20Manushri%2C%20I%20visited%20Amul%20Productions%20and%20would%20love%20to%20connect!"
+               target="_blank" rel="noopener noreferrer" class="footer-social-btn footer-wa-btn" aria-label="Chat on WhatsApp">
+              <i data-lucide="message-circle" style="width:15px;height:15px;"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:kalemanushri1704@gmail.com?subject=Amul%20Productions%20Enquiry"
+               class="footer-social-btn footer-gm-btn" aria-label="Email via Gmail">
+              <i data-lucide="mail" style="width:15px;height:15px;"></i>
+              <span>Gmail</span>
+            </a>
             <a href="https://amul.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Official Amul website">
               <i data-lucide="external-link" style="width:15px;height:15px;"></i>
               <span>Official Amul Site</span>
@@ -768,6 +821,16 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp Quick Chat -->
+  <a href="https://wa.me/917775000239?text=Hi%20Manushri%2C%20I%20visited%20Amul%20Productions%20and%20would%20love%20to%20connect!"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="floating-whatsapp"
+     id="floating-whatsapp"
+     aria-label="Chat with Manushri Kale on WhatsApp">
+    <i data-lucide="message-circle" style="width:24px;height:24px;"></i>
+  </a>
 
   <!-- Back to Top -->
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">

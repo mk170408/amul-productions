@@ -842,16 +842,17 @@ section[id] {
 
 .milk-stage {
   position: relative;
-  min-height: 410px;
+  min-height: 430px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(1rem, 4vw, 3rem);
-  padding: 2rem 1rem 2.2rem;
+  gap: clamp(1.2rem, 4.5vw, 3.2rem);
+  padding: 5.5rem 1rem 2.2rem;
   border-radius: var(--radius-xl);
   background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.58) 100%);
   border: 1px solid rgba(255,255,255,0.95);
   box-shadow: var(--shadow-soft);
+  overflow: hidden;
 }
 
 /* Realistic 3D Milk Carton */
@@ -2199,5 +2200,375 @@ section[id] {
     font-size: 0.56rem;
     letter-spacing: 0.14em;
     padding-left: 0.45rem;
+  }
+}
+
+/* =====================================================================
+   DYNAMIC FULL-STAGE MILK STREAM, WHATSAPP & GMAIL, & PHONE POLISH
+   ===================================================================== */
+.pour-stream-svg {
+  position: absolute !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.milk-glass-wrap {
+  z-index: 4;
+}
+
+.milk-carton-wrap {
+  z-index: 6;
+}
+
+/* WhatsApp & Gmail Integration Buttons */
+.contact-icon-wa {
+  background: rgba(37, 211, 102, 0.22) !important;
+  color: #5CF294 !important;
+}
+
+.contact-icon-gm {
+  background: rgba(234, 67, 53, 0.22) !important;
+  color: #FF8E84 !important;
+}
+
+.btn-whatsapp-pill,
+.btn-gmail-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, background-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-whatsapp-pill {
+  background: #1DA851;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(29, 168, 81, 0.28);
+}
+
+.btn-whatsapp-pill:hover {
+  background: #15803D;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(29, 168, 81, 0.36);
+}
+
+.btn-gmail-pill {
+  background: #FFFFFF;
+  color: #C5221F;
+  border: 2px solid rgba(197, 34, 31, 0.24);
+  box-shadow: 0 8px 20px rgba(197, 34, 31, 0.1);
+}
+
+.btn-gmail-pill:hover {
+  background: #C5221F;
+  color: #FFFFFF;
+  border-color: #C5221F;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(197, 34, 31, 0.26);
+}
+
+.footer-wa-btn:hover {
+  background: #1DA851 !important;
+}
+
+.footer-gm-btn:hover {
+  background: #D93025 !important;
+}
+
+/* Floating WhatsApp Quick-Chat (bottom-left, opposite Back-to-top) */
+.floating-whatsapp {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #1DA851;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  z-index: 1050;
+  box-shadow: 0 12px 28px rgba(29, 168, 81, 0.42);
+  transition: transform 0.3s var(--ease-spring), background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.floating-whatsapp:hover {
+  background: #15803D;
+  color: #FFFFFF;
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 16px 34px rgba(29, 168, 81, 0.5);
+}
+
+/* Enhanced Phone & Tablet Responsiveness */
+@media (max-width: 991.98px) {
+  .hero-stage {
+    width: min(86vw, 350px);
+    margin: 1.75rem auto 0;
+  }
+
+  .hero-orb {
+    opacity: 1 !important;
+    transform: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section-pad {
+    padding: 3.6rem 0;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding: 5.5rem 0 3.2rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 9.6vw, 2.9rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 1.45rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.7rem;
+  }
+
+  .hero-actions .btn-amul-primary,
+  .hero-actions .btn-amul-outline {
+    width: 100%;
+  }
+
+  .hero-note {
+    margin-top: 1.35rem;
+    font-size: 0.82rem;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .hero-stage {
+    width: min(88vw, 310px);
+    margin: 0.5rem auto 1.25rem;
+  }
+
+  .hero-main-product {
+    width: 72%;
+    padding: 0.95rem;
+    border-width: 6px;
+  }
+
+  .hero-orb {
+    width: 54px !important;
+    height: 54px !important;
+    padding: 3px;
+  }
+
+  .hero-orb-1 { top: 2%; left: -2px; }
+  .hero-orb-2 { top: 4%; right: -2px; }
+  .hero-orb-3 { bottom: 18%; left: -4px; }
+  .hero-orb-4 { bottom: 16%; right: -4px; }
+
+  .hero-orb-label {
+    font-size: 0.56rem;
+    padding: 1px 6px;
+    bottom: -8px;
+  }
+
+  .hero-ribbon-tag {
+    font-size: 0.66rem;
+    padding: 0.38rem 0.95rem;
+    bottom: 0;
+  }
+
+  /* Ice Cream Section Phone Layout */
+  .icecream-stage-card {
+    padding: 1.35rem 1rem 1.5rem;
+    overflow: hidden;
+  }
+
+  .scoop-visual-wrap {
+    width: min(76vw, 270px);
+    margin: 0 auto;
+  }
+
+  .scoop-frame-pack {
+    width: 82%;
+    padding: 1rem;
+    border-width: 6px;
+  }
+
+  .scoop-spoon {
+    width: 96px !important;
+    height: 96px !important;
+    top: 2%;
+    right: -6%;
+  }
+
+  .flavor-selector-bar {
+    gap: 0.45rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .flavor-btn {
+    padding: 0.34rem 0.72rem 0.34rem 0.34rem;
+    font-size: 0.78rem;
+    gap: 0.4rem;
+  }
+
+  .flavor-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .flavor-title {
+    font-size: 1.75rem;
+  }
+
+  .flavor-tagline {
+    font-size: 1.3rem;
+  }
+
+  .flavor-desc {
+    font-size: 0.93rem;
+  }
+
+  /* Milk Section Phone Layout */
+  .milk-stage {
+    min-height: 365px;
+    gap: 1.1rem;
+    padding: 5.4rem 0.75rem 1.9rem;
+  }
+
+  .milk-pack-wrap {
+    width: 122px;
+    height: 195px;
+  }
+
+  .milk-pack-img {
+    max-height: 195px;
+  }
+
+  .milk-glass-wrap {
+    width: 112px;
+    height: 175px;
+  }
+
+  .milk-status-pill {
+    top: 0.85rem;
+    right: 0.85rem;
+    font-size: 0.72rem;
+    padding: 0.28rem 0.72rem;
+  }
+
+  /* Products & Modal Phone Layout */
+  .product-card-img-wrap {
+    aspect-ratio: 4 / 3;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .filter-pills {
+    gap: 0.45rem;
+  }
+
+  .filter-pill {
+    padding: 0.48rem 0.95rem;
+    font-size: 0.8rem;
+  }
+
+  .modal-img-panel {
+    min-height: 230px;
+    max-height: 270px;
+  }
+
+  .modal-img-panel img {
+    max-height: 240px;
+  }
+
+  /* About Collage Phone Layout */
+  .about-visual-collage {
+    padding-bottom: 2.2rem;
+  }
+
+  .about-inset-img {
+    width: 44%;
+    right: 0.25rem;
+    border-width: 4px;
+  }
+
+  /* Contact & Footer Phone Layout */
+  .contact-info-side,
+  .contact-form-side {
+    padding: 1.65rem 1.25rem;
+  }
+
+  .btn-whatsapp-pill,
+  .btn-gmail-pill {
+    padding: 0.75rem 1.1rem;
+    font-size: 0.86rem;
+  }
+
+  .site-footer {
+    padding: 3.2rem 0 1.8rem;
+  }
+
+  .footer-bottom {
+    padding-right: 0;
+    padding-bottom: 4.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .floating-whatsapp {
+    width: 44px;
+    height: 44px;
+    left: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .hero-note {
+    padding: 0 2.5rem;
+  }
+
+  .back-to-top {
+    width: 44px;
+    height: 44px;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .milk-pack-wrap {
+    width: 108px;
+    height: 175px;
+  }
+  .milk-pack-img {
+    max-height: 175px;
+  }
+  .milk-glass-wrap {
+    width: 98px;
+    height: 158px;
+  }
+  .milk-stage {
+    gap: 0.75rem;
+    padding-top: 5.1rem;
   }
 }
